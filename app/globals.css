@@ -264,3 +264,9 @@ ul, ol {
     --font-size-rank: 80px;
   }
 }
+
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 76px !important;
+  }
+}

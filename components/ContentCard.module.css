@@ -72,3 +72,31 @@
   text-overflow: ellipsis;
   margin-top: auto;
 }
+
+@media (max-width: 768px) {
+  .card.poster {
+    width: 130px;
+    height: 195px;
+    border-radius: 8px;
+  }
+  .card.landscape {
+    width: 200px;
+    height: 112px;
+    border-radius: 8px;
+  }
+  .playIconWrapper {
+    width: 36px;
+    height: 36px;
+  }
+  .playIconWrapper svg {
+    width: 18px;
+    height: 18px;
+  }
+  .title {
+    font-size: 12px;
+    padding-top: 4px;
+  }
+  .overlay {
+    padding: 8px;
+  }
+}

@@ -130,4 +130,64 @@
   .searchInput.inputOpen {
     width: 130px;
   }
+  .mobileMenuBtn {
+    display: none !important;
+  }
+}
+
+.bottomNav {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .bottomNav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: rgba(15, 15, 15, 0.90);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    z-index: 1000;
+    align-items: center;
+    justify-content: space-around;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+
+  .bottomNavLink {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: var(--color-text-dim, rgba(229, 226, 225, 0.70));
+    font-size: 10px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color var(--transition-fast, 150ms) ease;
+    flex: 1;
+    height: 100%;
+  }
+
+  .bottomNavLink svg {
+    color: inherit;
+    transition: transform 0.2s ease;
+  }
+
+  .bottomNavLink:active svg {
+    transform: scale(0.9);
+  }
+
+  .bottomNavLink span {
+    font-size: 10px;
+    letter-spacing: 0.2px;
+  }
+
+  .bottomNavLink:hover,
+  .bottomNavLinkActive {
+    color: var(--color-primary, #D81F26);
+  }
 }

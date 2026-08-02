@@ -203,27 +203,58 @@
   background: var(--color-primary, #D81F26);
 }
 @media (max-width: 768px) {
-  .title { font-size: 40px; }
-  .description { font-size: 16px; }
+  .title {
+    font-size: 36px;
+    text-align: center;
+    margin: 0 auto 16px auto;
+  }
+  .description {
+    font-size: 15px;
+    text-align: center;
+    margin: 0 auto 24px auto;
+    max-width: 100%;
+  }
+  .label {
+    justify-content: center;
+  }
+  .meta {
+    justify-content: center;
+  }
   .heroContainer {
-    min-height: 620px;
+    min-height: 560px;
     max-height: none;
   }
   .overlayLeft {
-    background: linear-gradient(90deg, var(--color-bg, #0F0F0F) 0%, rgba(15,15,15,0.74) 55%, transparent 100%);
+    background: linear-gradient(0deg, var(--color-bg, #0F0F0F) 0%, rgba(15,15,15,0.7) 65%, transparent 100%);
+    width: 100%;
   }
-  .content { padding: 24px; padding-bottom: 88px; }
+  .content {
+    padding: 24px;
+    padding-bottom: 96px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+  }
   .buttons {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    justify-content: center;
+    width: 100%;
+    max-width: 320px;
+    gap: 12px;
   }
   .playBtn,
   .infoBtn {
-    min-height: 48px;
-    padding: 12px 22px;
+    min-height: 44px;
+    padding: 10px 16px;
+    flex: 1;
+    font-size: 14px;
+    border-radius: 8px;
+    white-space: nowrap;
   }
   .sideArrow {
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
     opacity: 0.8;
   }
   .leftArrow {
@@ -233,10 +264,8 @@
     right: 12px;
   }
   .dots {
-    left: 24px;
-    bottom: 46px;
-    transform: none;
-    max-width: calc(100% - 144px);
-    overflow: hidden;
+    left: 50%;
+    bottom: 32px;
+    transform: translateX(-50%);
   }
 }
