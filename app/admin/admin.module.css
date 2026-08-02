@@ -1,0 +1,173 @@
+.container {
+  min-height: 100vh;
+  background-color: #0F0F0F;
+  color: #E5E2E1;
+  padding: 2rem;
+  font-family: sans-serif;
+}
+
+.loginGate {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.loginCard {
+  background: #1a1a1a;
+  padding: 2rem;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.loginCard h1 {
+  margin-bottom: 1.5rem;
+  color: #D81F26;
+}
+
+.input {
+  padding: 0.75rem;
+  width: 100%;
+  margin-bottom: 1rem;
+  background: #2a2a2a;
+  border: 1px solid #333;
+  color: white;
+  border-radius: 4px;
+}
+
+.button {
+  padding: 0.75rem 1.5rem;
+  background-color: #D81F26;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.2s;
+}
+
+.button:hover {
+  background-color: #b0181e;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.header h1 {
+  margin: 0;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.statCard {
+  background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+  padding: 1.5rem;
+  border-radius: 8px;
+  text-align: center;
+  border: 1px solid #333;
+}
+
+.statValue {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #D81F26;
+  margin-bottom: 0.5rem;
+}
+
+.statLabel {
+  font-size: 0.875rem;
+  color: #aaa;
+  text-transform: uppercase;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #1a1a1a;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.table th, .table td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid #333;
+}
+
+.table th {
+  background: #222;
+  font-weight: bold;
+}
+
+.table tr:hover {
+  background: #252525;
+}
+
+.thumbnail {
+  width: 80px;
+  height: 45px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.badges {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.badgeFeatured { background: #D81F26; color: white; }
+.badgeTrending { background: #4a90e2; color: white; }
+.badgeTop10 { background: #f5a623; color: white; }
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.editBtn, .deleteBtn {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+.editBtn {
+  background: #333;
+  color: white;
+}
+.editBtn:hover { background: #444; }
+
+.deleteBtn {
+  background: transparent;
+  color: #D81F26;
+  border: 1px solid #D81F26;
+}
+.deleteBtn:hover {
+  background: #D81F26;
+  color: white;
+}

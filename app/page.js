@@ -1,66 +1,51 @@
-import Image from "next/image";
 import styles from "./page.module.css";
+import Navbar from "../components/Navbar";
+import HeroBanner from "../components/HeroBanner";
+import ContentRow from "../components/ContentRow";
+import OriginalsGrid from "../components/OriginalsGrid";
+import ContinueWatching from "../components/ContinueWatching";
+import Top10Row from "../components/Top10Row";
+import Footer from "../components/Footer";
+import ContentModal from "../components/ContentModal";
+import Link from "next/link";
 
-export default function Home() {
+const { getFeaturedItems, getTrending, getOriginals, getContinueWatching, getTop10, getContentById } = require('../lib/db');
+
+export default async function Home({ searchParams }) {
+  const { show } = await searchParams;
+
+  // Await database queries concurrently for network speed
+  const [featured, trending, originals, continueWatching, top10, modalContent] = await Promise.all([
+    getFeaturedItems(12),
+    getTrending(10),
+    getOriginals(5),
+    getContinueWatching(6),
+    getTop10(),
+    show ? getContentById(show) : Promise.resolve(null)
+  ]);
+
+  const hasContent = featured.length > 0 || trending.length > 0 || originals.length > 0 || continueWatching.length > 0 || top10.length > 0;
+
   return (
-    <div className={styles.page}>
+    <>
+      <Navbar />
       <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+        {hasContent ? (
+          <>
+            <HeroBanner content={featured} />
+            {trending.length > 0 && <ContentRow title="Trending Now" items={trending} />}
+            {originals.length > 0 && <OriginalsGrid items={originals} />}
+            {continueWatching.length > 0 && <ContinueWatching items={continueWatching} />}
+            {top10.length > 0 && <Top10Row items={top10} />}
+          </>
+        ) : (
+          <div className={styles.emptyState}>
+            <p>No content yet. Visit <Link href="/admin">/admin</Link> to add your first video!</p>
+          </div>
+        )}
       </main>
-    </div>
+      <Footer />
+      {modalContent && <ContentModal content={modalContent} />}
+    </>
   );
 }
